@@ -1,0 +1,2274 @@
+{
+  "format": "umath-lml/1",
+  "root": "Umath::Model::Document",
+  "models": [
+    {
+      "lml": 1,
+      "model": "Umath::Model::Accents",
+      "attributes": [
+        {
+          "name": "empty",
+          "type": "string"
+        },
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "list",
+          "type": "Umath::Model::ListItem",
+          "collection": {
+            "min": 0
+          }
+        },
+        {
+          "name": "prime_accent_symbols",
+          "type": "Umath::Model::PrimeAccentSymbolsItem",
+          "collection": {
+            "min": 0
+          }
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::AccentsSubsup",
+      "attributes": [
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::ArgArguments",
+      "attributes": [
+        {
+          "name": "symbol",
+          "type": "Umath::Model::SymbolNode"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::ArrayNode",
+      "attributes": [
+        {
+          "name": "tr",
+          "type": "Umath::Model::Tr"
+        },
+        {
+          "name": "trs",
+          "type": "Umath::Model::Trs"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Atom",
+      "attributes": [
+        {
+          "name": "alphanumeric",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "char",
+          "type": "Umath::Model::Char"
+        },
+        {
+          "name": "diacritics",
+          "type": "Umath::Model::Diacritics"
+        },
+        {
+          "name": "literal",
+          "type": "string"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Atoms",
+      "attributes": [
+        {
+          "name": "atom",
+          "type": "Umath::Model::Atom"
+        },
+        {
+          "name": "atoms",
+          "type": "Umath::Model::Atoms"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Backcolor",
+      "attributes": [
+        {
+          "name": "backcolor_value",
+          "type": "string"
+        },
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::BelowAfter",
+      "attributes": [
+        {
+          "name": "diacritic_belows",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::BelowBefore",
+      "attributes": [
+        {
+          "name": "diacritic_belows",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Char",
+      "attributes": [
+        {
+          "name": "unicode_symbols",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::CloseParenMask",
+      "attributes": [
+        {
+          "name": "number",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Closer",
+      "attributes": [
+        {
+          "name": "close_paren",
+          "type": "Umath::Model::Paren"
+        },
+        {
+          "name": "close_paren_mask",
+          "type": "Umath::Model::CloseParenMask"
+        },
+        {
+          "name": "paren_close_prefix",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Color",
+      "attributes": [
+        {
+          "name": "color_value",
+          "type": "string"
+        },
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::DecimalNumber",
+      "attributes": [
+        {
+          "name": "decimal",
+          "type": "string"
+        },
+        {
+          "name": "fractional",
+          "type": "Umath::Model::Fractional"
+        },
+        {
+          "name": "whole",
+          "type": "Umath::Model::Whole"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Diacritics",
+      "attributes": [
+        {
+          "name": "char",
+          "type": "Umath::Model::Char"
+        },
+        {
+          "name": "diacritics",
+          "type": "Umath::Model::Diacritics"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::DiacriticsAccents",
+      "attributes": [
+        {
+          "name": "below_after",
+          "type": "Umath::Model::BelowAfter"
+        },
+        {
+          "name": "below_before",
+          "type": "Umath::Model::BelowBefore"
+        },
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "overlay_after",
+          "type": "Umath::Model::OverlayAfter"
+        },
+        {
+          "name": "overlay_before",
+          "type": "Umath::Model::OverlayBefore"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Digit",
+      "attributes": [
+        {
+          "name": "number",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Document",
+      "attributes": [
+        {
+          "name": "expression",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "label",
+          "type": "string"
+        },
+        {
+          "name": "decimal",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::ExpIteration",
+      "attributes": [
+        {
+          "name": "exp_iteration",
+          "type": "Umath::Model::ExpIteration"
+        },
+        {
+          "name": "mini_sub",
+          "type": "Umath::Model::MiniSub"
+        },
+        {
+          "name": "mini_sub_sup",
+          "type": "Umath::Model::MiniSubSup"
+        },
+        {
+          "name": "mini_sup",
+          "type": "Umath::Model::MiniSup"
+        },
+        {
+          "name": "sub_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_recursion",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Expression",
+      "attributes": [
+        {
+          "name": "accents",
+          "type": "Umath::Model::Accents"
+        },
+        {
+          "name": "accents_subsup",
+          "type": "Umath::Model::AccentsSubsup"
+        },
+        {
+          "name": "alphanumeric",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "arg",
+          "type": "string"
+        },
+        {
+          "name": "arg_arguments",
+          "type": "Umath::Model::ArgArguments"
+        },
+        {
+          "name": "atom",
+          "type": "Umath::Model::Atom"
+        },
+        {
+          "name": "atoms",
+          "type": "Umath::Model::Atoms"
+        },
+        {
+          "name": "backcolor",
+          "type": "Umath::Model::Backcolor"
+        },
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "binary_negated_operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "binary_number",
+          "type": "string"
+        },
+        {
+          "name": "binary_symbols",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "char",
+          "type": "Umath::Model::Char"
+        },
+        {
+          "name": "close_paren",
+          "type": "Umath::Model::Paren"
+        },
+        {
+          "name": "close_paren_mask",
+          "type": "Umath::Model::CloseParenMask"
+        },
+        {
+          "name": "color",
+          "type": "Umath::Model::Color"
+        },
+        {
+          "name": "combined_symbols",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "comma",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "decimal_number",
+          "type": "Umath::Model::DecimalNumber"
+        },
+        {
+          "name": "diacritics",
+          "type": "Umath::Model::Diacritics"
+        },
+        {
+          "name": "diacritics_accents",
+          "type": "Umath::Model::DiacriticsAccents"
+        },
+        {
+          "name": "digit",
+          "type": "Umath::Model::Digit"
+        },
+        {
+          "name": "empty",
+          "type": "string"
+        },
+        {
+          "name": "exclamation_symbol",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "exp",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "exp_iteration",
+          "type": "Umath::Model::ExpIteration"
+        },
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "expression",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "factor",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "fonts",
+          "type": "Umath::Model::Fonts"
+        },
+        {
+          "name": "frac",
+          "type": "Umath::Model::Frac"
+        },
+        {
+          "name": "func_expr",
+          "type": "Umath::Model::FuncExpr"
+        },
+        {
+          "name": "hbrack",
+          "type": "Umath::Model::Hbrack"
+        },
+        {
+          "name": "hbracket_class",
+          "type": "string"
+        },
+        {
+          "name": "hex_number",
+          "type": "string"
+        },
+        {
+          "name": "infty",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "int_exp",
+          "type": "Umath::Model::IntExp"
+        },
+        {
+          "name": "intent",
+          "type": "string"
+        },
+        {
+          "name": "intent_arguments",
+          "type": "Umath::Model::IntentArguments"
+        },
+        {
+          "name": "intent_expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "intermediate_exp",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "left_value",
+          "type": "Umath::Model::LeftValue"
+        },
+        {
+          "name": "literal",
+          "type": "string"
+        },
+        {
+          "name": "literal_2",
+          "type": "string"
+        },
+        {
+          "name": "mask",
+          "type": "Umath::Model::Mask"
+        },
+        {
+          "name": "mid_symbol",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "mini_base",
+          "type": "Umath::Model::MiniBase"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "mini_sub",
+          "type": "Umath::Model::MiniSub"
+        },
+        {
+          "name": "mini_sub_sup",
+          "type": "Umath::Model::MiniSubSup"
+        },
+        {
+          "name": "mini_sup",
+          "type": "Umath::Model::MiniSup"
+        },
+        {
+          "name": "monospace",
+          "type": "Umath::Model::Monospace"
+        },
+        {
+          "name": "nary",
+          "type": "Umath::Model::Nary"
+        },
+        {
+          "name": "nary_class",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "naryand_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "negated_operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "octal_number",
+          "type": "string"
+        },
+        {
+          "name": "open_paren",
+          "type": "Umath::Model::Paren"
+        },
+        {
+          "name": "open_paren_mask",
+          "type": "Umath::Model::OpenParenMask"
+        },
+        {
+          "name": "operand",
+          "type": "Umath::Model::Operand"
+        },
+        {
+          "name": "operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "ordinary_negated_operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "ordinary_symbols",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "other",
+          "type": "Umath::Model::Other"
+        },
+        {
+          "name": "over",
+          "type": "string"
+        },
+        {
+          "name": "override_subsup",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "paren_close_prefix",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "paren_open_prefix",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "phantom",
+          "type": "Umath::Model::Phantom"
+        },
+        {
+          "name": "pre_override_subsup",
+          "type": "Umath::Model::PreOverrideSubsup"
+        },
+        {
+          "name": "pre_script",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "pre_subscript",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "pre_supscript",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "rect",
+          "type": "Umath::Model::Rect"
+        },
+        {
+          "name": "recursive_denominator",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "recursive_numerator",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "relational_symbols",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "right_value",
+          "type": "Umath::Model::RightValue"
+        },
+        {
+          "name": "root",
+          "type": "Umath::Model::RootNode"
+        },
+        {
+          "name": "root_first_value",
+          "type": "Umath::Model::RootFirstValue"
+        },
+        {
+          "name": "root_second_value",
+          "type": "Umath::Model::RootSecondValue"
+        },
+        {
+          "name": "size_overrides",
+          "type": "string"
+        },
+        {
+          "name": "slashed_value",
+          "type": "Umath::Model::SlashedValue"
+        },
+        {
+          "name": "spaces",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "sub",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_exp",
+          "type": "Umath::Model::SubExp"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sub_paren",
+          "type": "Umath::Model::SubParen"
+        },
+        {
+          "name": "sub_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_recursions",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_script",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "subsup_exp",
+          "type": "Umath::Model::SubsupExp"
+        },
+        {
+          "name": "sup",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_exp",
+          "type": "Umath::Model::SupExp"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup_paren",
+          "type": "Umath::Model::SupParen"
+        },
+        {
+          "name": "sup_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_recursions",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_script",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "symbol",
+          "type": "Umath::Model::SymbolNode"
+        },
+        {
+          "name": "table",
+          "type": "Umath::Model::Table"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "unary_function",
+          "type": "Umath::Model::UnaryFunction"
+        },
+        {
+          "name": "unary_functions",
+          "type": "string"
+        },
+        {
+          "name": "unary_subsup",
+          "type": "Umath::Model::UnarySubsup"
+        },
+        {
+          "name": "under",
+          "type": "string"
+        },
+        {
+          "name": "unicode_fractions",
+          "type": "string"
+        },
+        {
+          "name": "unicode_symbols",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Fonts",
+      "attributes": [
+        {
+          "name": "font_class",
+          "type": "string"
+        },
+        {
+          "name": "literal",
+          "type": "string"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "Umath::Model::SymbolNode"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "unicoded_font_class",
+          "type": "Umath::Model::UnicodedFontClass"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Frac",
+      "attributes": [
+        {
+          "name": "atop",
+          "type": "string"
+        },
+        {
+          "name": "bevelled",
+          "type": "string"
+        },
+        {
+          "name": "choose",
+          "type": "string"
+        },
+        {
+          "name": "denominator",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "ldiv",
+          "type": "string"
+        },
+        {
+          "name": "mini_denominator",
+          "type": "Umath::Model::MiniDenominator"
+        },
+        {
+          "name": "mini_numerator",
+          "type": "Umath::Model::MiniNumerator"
+        },
+        {
+          "name": "no_display_style",
+          "type": "string"
+        },
+        {
+          "name": "numerator",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Fractional",
+      "attributes": [
+        {
+          "name": "number",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::FuncExpr",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "func_expr",
+          "type": "Umath::Model::FuncExpr"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Hbrack",
+      "attributes": [
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "hbracket_class",
+          "type": "string"
+        },
+        {
+          "name": "scripted_first_value",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::IntExp",
+      "attributes": [
+        {
+          "name": "closer",
+          "type": "Umath::Model::Closer"
+        },
+        {
+          "name": "opener",
+          "type": "Umath::Model::Opener"
+        },
+        {
+          "name": "operand",
+          "type": "Umath::Model::Operand"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::IntentArguments",
+      "attributes": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::LeftValue",
+      "attributes": [
+        {
+          "name": "infty",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "list",
+          "type": "Umath::Model::ListItem",
+          "collection": {
+            "min": 0
+          }
+        },
+        {
+          "name": "negative",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "positive",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::ListItem",
+      "attributes": [
+        {
+          "name": "accent_symbols",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "type": "Umath::Model::SymbolNode"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Mask",
+      "attributes": [
+        {
+          "name": "binary_number",
+          "type": "string"
+        },
+        {
+          "name": "decimal_number",
+          "type": "Umath::Model::DecimalNumber"
+        },
+        {
+          "name": "digit",
+          "type": "Umath::Model::Digit"
+        },
+        {
+          "name": "hex_number",
+          "type": "string"
+        },
+        {
+          "name": "octal_number",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MathSymbol",
+      "attributes": [
+        {
+          "name": "spelling",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "values": [
+            "symbol",
+            "paren",
+            "unlisted"
+          ]
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MiniBase",
+      "attributes": [
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MiniDenominator",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sub_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MiniExpression",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mini_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_close_paren",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_open_paren",
+          "type": "string"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sub_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_recursions",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_close_paren",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_open_paren",
+          "type": "string"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MiniNumerator",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MiniSub",
+      "attributes": [
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sub_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_recursions",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MiniSubSup",
+      "attributes": [
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MiniSup",
+      "attributes": [
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::MitBbb",
+      "attributes": [
+        {
+          "name": "present",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Monospace",
+      "attributes": [
+        {
+          "name": "monospace_value",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Nary",
+      "attributes": [
+        {
+          "name": "nary_class",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "nary_sub_sup",
+          "type": "Umath::Model::NarySubSup"
+        },
+        {
+          "name": "naryand",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::NarySubSup",
+      "attributes": [
+        {
+          "name": "sub_exp",
+          "type": "Umath::Model::SubExp"
+        },
+        {
+          "name": "subsup_exp",
+          "type": "Umath::Model::SubsupExp"
+        },
+        {
+          "name": "sup_exp",
+          "type": "Umath::Model::SupExp"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::OpenParenMask",
+      "attributes": [
+        {
+          "name": "number",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Opener",
+      "attributes": [
+        {
+          "name": "open_paren",
+          "type": "Umath::Model::Paren"
+        },
+        {
+          "name": "open_paren_mask",
+          "type": "Umath::Model::OpenParenMask"
+        },
+        {
+          "name": "paren_open_prefix",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Operand",
+      "attributes": [
+        {
+          "name": "accents",
+          "type": "Umath::Model::Accents"
+        },
+        {
+          "name": "binary_negated_operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "factor",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "fonts",
+          "type": "Umath::Model::Fonts"
+        },
+        {
+          "name": "infty",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "negated_operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "operand",
+          "type": "Umath::Model::Operand"
+        },
+        {
+          "name": "operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "ordinary_negated_operator",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "phantom",
+          "type": "Umath::Model::Phantom"
+        },
+        {
+          "name": "rect",
+          "type": "Umath::Model::Rect"
+        },
+        {
+          "name": "symbol",
+          "type": "Umath::Model::SymbolNode"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Other",
+      "attributes": [
+        {
+          "name": "symbol",
+          "type": "Umath::Model::SymbolNode"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::OverlayAfter",
+      "attributes": [
+        {
+          "name": "diacritic_overlays",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::OverlayBefore",
+      "attributes": [
+        {
+          "name": "diacritic_overlays",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Paren",
+      "attributes": [
+        {
+          "name": "close_paren",
+          "type": "Umath::Model::Paren"
+        },
+        {
+          "name": "close_paren_mask",
+          "type": "Umath::Model::CloseParenMask"
+        },
+        {
+          "name": "open_paren",
+          "type": "Umath::Model::Paren"
+        },
+        {
+          "name": "open_paren_mask",
+          "type": "Umath::Model::OpenParenMask"
+        },
+        {
+          "name": "paren_close_prefix",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "paren_open_prefix",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "spelling",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "values": [
+            "symbol",
+            "paren",
+            "unlisted"
+          ]
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Phantom",
+      "attributes": [
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "phantom_value",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::PreOverrideSubsup",
+      "attributes": [
+        {
+          "name": "over",
+          "type": "string"
+        },
+        {
+          "name": "pre_subscript",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "pre_supscript",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "size_overrides",
+          "type": "string"
+        },
+        {
+          "name": "under",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::PrimeAccentSymbolsItem",
+      "attributes": [
+        {
+          "name": "prefixed_prime",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "spelling",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "values": [
+            "symbol",
+            "paren",
+            "unlisted"
+          ]
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Rect",
+      "attributes": [
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "rect_value",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::RightValue",
+      "attributes": [
+        {
+          "name": "infty",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "list",
+          "type": "Umath::Model::ListItem",
+          "collection": {
+            "min": 0
+          }
+        },
+        {
+          "name": "negative",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "number",
+          "type": "string"
+        },
+        {
+          "name": "positive",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::RootFirstValue",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "func_expr",
+          "type": "Umath::Model::FuncExpr"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::RootNode",
+      "attributes": [
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "root_symbol",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "second_value",
+          "type": "Umath::Model::SecondValue"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::RootSecondValue",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "func_expr",
+          "type": "Umath::Model::FuncExpr"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SecondValue",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "func_expr",
+          "type": "Umath::Model::FuncExpr"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SlashedValue",
+      "attributes": [
+        {
+          "name": "list",
+          "type": "Umath::Model::ListItem",
+          "collection": {
+            "min": 0
+          }
+        },
+        {
+          "name": "literal",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SubExp",
+      "attributes": [
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "exp_iteration",
+          "type": "Umath::Model::ExpIteration"
+        },
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mask",
+          "type": "Umath::Model::Mask"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "mini_sub",
+          "type": "Umath::Model::MiniSub"
+        },
+        {
+          "name": "mini_sub_sup",
+          "type": "Umath::Model::MiniSubSup"
+        },
+        {
+          "name": "mini_sup",
+          "type": "Umath::Model::MiniSup"
+        },
+        {
+          "name": "nary_class",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "sub",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sub_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SubParen",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sub_digits",
+          "type": "string"
+        },
+        {
+          "name": "sub_operators",
+          "type": "string"
+        },
+        {
+          "name": "sub_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sub_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sub_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SubsupExp",
+      "attributes": [
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mask",
+          "type": "Umath::Model::Mask"
+        },
+        {
+          "name": "nary_class",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "sub",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup",
+          "type": "Umath::Model::Expression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SupExp",
+      "attributes": [
+        {
+          "name": "base",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "exp_iteration",
+          "type": "Umath::Model::ExpIteration"
+        },
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mask",
+          "type": "Umath::Model::Mask"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "mini_sub",
+          "type": "Umath::Model::MiniSub"
+        },
+        {
+          "name": "mini_sub_sup",
+          "type": "Umath::Model::MiniSubSup"
+        },
+        {
+          "name": "mini_sup",
+          "type": "Umath::Model::MiniSup"
+        },
+        {
+          "name": "nary_class",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "sup",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SupParen",
+      "attributes": [
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "mini_intermediate_exp",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_alpha",
+          "type": "string"
+        },
+        {
+          "name": "sup_digits",
+          "type": "string"
+        },
+        {
+          "name": "sup_operators",
+          "type": "string"
+        },
+        {
+          "name": "sup_recursion",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "sup_recursion_expr",
+          "type": "Umath::Model::MiniExpression"
+        },
+        {
+          "name": "sup_recursions",
+          "type": "Umath::Model::MiniExpression"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::SymbolNode",
+      "attributes": [
+        {
+          "name": "ldots",
+          "type": "Umath::Model::MathSymbol"
+        },
+        {
+          "name": "spelling",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "string"
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "values": [
+            "symbol",
+            "paren",
+            "unlisted"
+          ]
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Table",
+      "attributes": [
+        {
+          "name": "array",
+          "type": "Umath::Model::ArrayNode"
+        },
+        {
+          "name": "identity_matrix_number",
+          "type": "string"
+        },
+        {
+          "name": "matrixs",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Td",
+      "attributes": [
+        {
+          "name": "exp",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "expr",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "literal",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Tds",
+      "attributes": [
+        {
+          "name": "td",
+          "type": "Umath::Model::Td"
+        },
+        {
+          "name": "tds",
+          "type": "Umath::Model::Tds"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Tr",
+      "attributes": [
+        {
+          "name": "literal",
+          "type": "string"
+        },
+        {
+          "name": "td",
+          "type": "Umath::Model::Td"
+        },
+        {
+          "name": "tds",
+          "type": "Umath::Model::Tds"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Trs",
+      "attributes": [
+        {
+          "name": "tr",
+          "type": "Umath::Model::Tr"
+        },
+        {
+          "name": "trs",
+          "type": "Umath::Model::Trs"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::UnaryFunction",
+      "attributes": [
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "unary_arg_functions",
+          "type": "string"
+        },
+        {
+          "name": "unary_functions",
+          "type": "string"
+        },
+        {
+          "name": "unary_symbols",
+          "type": "Umath::Model::MathSymbol"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::UnarySubSup",
+      "attributes": [
+        {
+          "name": "mini_sub",
+          "type": "Umath::Model::MiniSub"
+        },
+        {
+          "name": "mini_sub_sup",
+          "type": "Umath::Model::MiniSubSup"
+        },
+        {
+          "name": "mini_sup",
+          "type": "Umath::Model::MiniSup"
+        },
+        {
+          "name": "sub_exp",
+          "type": "Umath::Model::SubExp"
+        },
+        {
+          "name": "subsup_exp",
+          "type": "Umath::Model::SubsupExp"
+        },
+        {
+          "name": "sup_exp",
+          "type": "Umath::Model::SupExp"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::UnarySubsup",
+      "attributes": [
+        {
+          "name": "first_value",
+          "type": "Umath::Model::Expression"
+        },
+        {
+          "name": "unary_functions",
+          "type": "string"
+        },
+        {
+          "name": "unary_sub_sup",
+          "type": "Umath::Model::UnarySubSup"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::UnicodedFontClass",
+      "attributes": [
+        {
+          "name": "literal",
+          "type": "string"
+        },
+        {
+          "name": "mitBbb",
+          "type": "Umath::Model::MitBbb"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "lml": 1,
+      "model": "Umath::Model::Whole",
+      "attributes": [
+        {
+          "name": "number",
+          "type": "string"
+        }
+      ],
+      "mappings": {}
+    }
+  ]
+}

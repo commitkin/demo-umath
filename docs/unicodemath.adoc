@@ -1,0 +1,729 @@
+= UnicodeMath notation accepted by Umath
+:toc:
+
+This page describes the UnicodeMath that Umath reads: how the input is
+prepared, which constructs the grammar accepts, and which part of the typed
+model each construct becomes. It is part of the specification set tracked in
+https://github.com/plurimath/plurimath/issues/525[plurimath#525].
+
+UnicodeMath is the linear format described in
+https://www.unicode.org/notes/tn28/[Unicode Technical Note 28]. Umath reads
+the subset and the variations of it that Plurimath reads at commit
+`e7ab4a5186c9be96f62d670574bc2c72f9365ad4` (Plurimath 0.11.17). It does not
+read all of UTN 28; <<utn28-coverage>> lists the constructs of UTN 28
+version 3.2 and, for each, whether the corpus shows umath reading it,
+refusing it or neither.
+
+Everything here is taken from three sources in this repository:
+
+* the grammar, `grammars/umath.parg`, generated from the legacy grammar;
+* the model, `model/umath.lml.json`, generated from that grammar;
+* the specs under `spec/` and the stage corpus pinned in
+  `spec/fixtures/testsuite-pin.yml`.
+
+How the grammar and the model are produced and checked is in
+link:parser-contract.adoc[the parser contract] and
+link:model-contract.adoc[the model contract]. This page describes the
+notation.
+
+== Before the grammar runs
+
+The grammar reads a rewritten copy of the input. The steps are listed in the
+parser contract. In short:
+
+* A `#` starts an equation label. The text after the last `#` becomes the
+  document's `label`; a `#` inside `✎(...)` does not count.
+* Every non-ASCII character becomes a hexadecimal character reference, so
+  `α` reaches the grammar as `&#x3b1;`. `&` and `"` stay as they are.
+* Everything from the first `⫷` to the last `⫸` is a comment and is removed.
+* `\\` becomes `\`, and `\uXXXX` escapes become the character they name.
+* Leading and trailing whitespace is removed.
+
+== Structure of a formula
+
+The root rule is `expression`. An expression is a sequence of elements.
+Elements may be separated by spaces, by relational symbols such as `=` or
+`≤`, and by operators. An element is one of the constructs below, or a plain
+operand: a letter, a number, a symbol or a bracketed group.
+
+=== Fractions
+
+[cols="2,3"]
+|===
+|Form |Meaning
+
+|`a/b`, `a\over b` |fraction (`Frac`, with `numerator` and `denominator`)
+|`a⁄b`, `a\sdiv b`, `a\sfrac b` |bevelled fraction
+|`a⊘b`, `a\ndiv b` |fraction not in display style
+|`a∕b`, `a\ldiv b` |linear fraction
+|`a¦b`, `a\atop b` |stack without a bar
+|`a⒞b`, `a\choose b` |binomial
+|`½`, `⅓` and the other vulgar fraction characters |a fraction symbol
+|===
+
+A superscript character, a fraction bar and a subscript character, such as
+`ᵃ/ₙ`, make a small fraction (`mini_numerator`, `mini_denominator`).
+
+=== Scripts
+
+`_` gives a subscript and `^` a superscript, in either order. A script is
+one operand or a bracketed group; the brackets of `x_(i+1)` are not part of
+the script. Unicode subscript and superscript characters, such as `x²` or
+`xᵢ`, are read as scripts too. The grammar also has rules for scripts written before a base
+(`pre_subsup`).
+
+=== Large operators
+
+Characters such as `∑`, `∏`, `∫`, `∮`, `⋃` and `⋂`, and command names such
+as `\sum`, `\bigcup` and `\amalg`, are n-ary operators (capture
+`nary_class`). They take limits as scripts and an operand after them.
+
+=== Functions
+
+The function names
+
+`arccos arcsin arctan arg cos cosh cot csc csch def deg det dim erf exp gcd
+hom Im inf ker lim ln log max min mod Pr Re sec sech sin sinh sup tan tanh tg`
+
+are read as functions (capture `unary_functions`) and take the operand that
+follows (class `UnarySubsup` for `sin x`).
+
+=== Roots
+
+* `√x`, `\sqrt x` is a square root, `∛x` a cube root and `∜x` a fourth
+  root.
+* `√(n&x)` is the `n`-th root of `x`.
+* `⒭`, `\root` take the index and then the radicand.
+
+=== Matrices and arrays
+
+`■(a&b@c&d)` is a matrix: `@` separates rows and `&` separates cells. The
+grammar also reads the bracketed matrix characters `⒨`, `⒱`, `⒩`, `ⓢ`,
+`Ⓢ`, `█` and `Ⓒ`, and `\array`. A matrix character followed by one digit,
+such as `■3`, is an identity matrix of that size
+(`identity_matrix_number`).
+
+=== Brackets
+
+`(`, `[`, `{` and their closers make a bracketed group; so do commands such
+as `\langle`, `\lceil`, `\lfloor`, `\lbrack` and `\begin`, with their
+closers. A group may mix a bracket with `|`. In the model the brackets are
+`open_paren` and `close_paren`, both of class `Paren`.
+
+=== Accents, enclosures and styling
+
+* Combining accents after an operand, such as `x̂` or `x⃗`, are accents
+  (capture `accents`). Overlays and marks below are `diacritics_accents`.
+* Horizontal brackets `⏞`, `⏟`, `⎴`, `⎵`, `⏜`, `⏝`, `⏠`, `⏡` take the
+  operand that follows (`hbrack`).
+* `▭(...)`, `\rect(...)` is an enclosure, `⟡(...)`, `\phantom(...)` a
+  phantom. The grammar has a box rule for `□`, but it matches the raw
+  character, which preprocessing has already encoded, so `□a` is read as
+  the symbol `□` followed by `a` (see <<examples>>).
+* `✎(colour&x)`, `\color(...)` sets a colour and `☁(...)`, `\backcolor(...)`
+  a background colour.
+* `ⓘ(...)` carries an intent, and `ⓐ(...)` an argument function.
+* Font commands such as `\mbf`, `\mit`, `\Bbb`, `\mscr`, `\mfrak`,
+  `\msans` and `\mtt` followed by a letter set a font. A mathematical
+  alphanumeric character such as `𝐱` is read as a Unicode symbol, not as a
+  font. `ￗ(...)` is monospace text.
+
+=== Symbols and numbers
+
+Each symbol in the model is a `MathSymbol` (or a `SymbolNode` or `Paren`)
+with `spelling` (the text matched, such as `&#x3b1;` for `α` or `alpha` for
+`\alpha`), `value` (its Unicode text from `data/umath-symbols.json`) and
+`kind`. A spelling the catalog lacks has kind `unlisted`.
+
+Numbers are kept as written. `1.5` is a `DecimalNumber` with `whole`,
+`decimal` and `fractional`. The decimal marker is `.` unless the caller
+passes `decimal: ","` or `decimal: "٫"`. Hexadecimal, binary and octal
+numbers are separate forms.
+
+== The typed model
+
+`Umath.parse` returns a `Umath::Model::Document` with `expression`,
+`label` and `decimal`. Input with no formula gives a document whose
+`expression` is nil. The model has 74 generated classes plus `Document`;
+captures that can hold a whole expression share the class
+`Model::Expression`. Every field with its type is listed in
+`model/umath.lml.json`.
+
+[[examples]]
+== Examples
+
+These results were produced by parsing each input with `Umath.parse` at this
+revision and printing the non-empty fields of the model. A symbol is shown as
+`MathSymbol(spelling)`; the spelling is the encoded text the grammar matched.
+
+[source]
+----
+a/b
+  Expression(frac: Frac(denominator: Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("b")))),
+    numerator: Expression(atom: Atom(alphanumeric: MathSymbol("a")))))
+
+x^2
+  Expression(sup_exp: SupExp(base: Expression(symbol: SymbolNode(spelling: "x")),
+    sup: Expression(sup_script: Expression(operand: Operand(factor: Expression(digit: Digit(number: "2")))))))
+
+√x
+  Expression(factor: Expression(root: RootNode(first_value: Expression(factor: Expression(atom:
+    Atom(alphanumeric: MathSymbol("x")))), root_symbol: MathSymbol("&#x221a;"))))
+
+√(3&x)
+  Expression(factor: Expression(root: RootNode(
+    first_value: Expression(expr: Expression(empty: "", factor: Expression(digit: Digit(number: "3")))),
+    second_value: SecondValue(expr: Expression(empty: "", factor: Expression(atom: Atom(alphanumeric: MathSymbol("x"))))))))
+
+sin x
+  Expression(unary_subsup: UnarySubsup(first_value: Expression(factor: Expression(atom:
+    Atom(alphanumeric: MathSymbol("x")))), unary_functions: "sin"))
+
+(a+b)
+  Expression(factor: Expression(intermediate_exp: Expression(close_paren: Paren(spelling: ")"),
+    exp: Expression(exp: Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("b")))),
+    operator: MathSymbol("+")), factor: Expression(atom: Atom(alphanumeric: MathSymbol("a"))),
+    open_paren: Paren(spelling: "("))))
+
+■(a&b@c&d)
+  Expression(table: Table(array: ArrayNode(
+    tr: Tr(td: Td(exp: Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("a"))))),
+      tds: Tds(td: Td(exp: Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("b"))))))),
+    trs: Trs(tr: Tr(td: Td(exp: Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("c"))))),
+      tds: Tds(td: Td(exp: Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("d"))))))))),
+    matrixs: "&#x25a0;"))
+
+■3
+  Expression(table: Table(identity_matrix_number: "3", matrixs: "&#x25a0;"))
+
+ᵃ/ₙ
+  Expression(frac: Frac(mini_denominator: MiniDenominator(sub_alpha: "&#x2099;"),
+    mini_numerator: MiniNumerator(sup_alpha: "&#x1d43;")))
+
+(a¦b)
+  Expression(factor: Expression(intermediate_exp: Expression(close_paren: Paren(spelling: ")"),
+    frac: Frac(atop: "&#xa6;", denominator: Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("b")))),
+    numerator: Expression(atom: Atom(alphanumeric: MathSymbol("a")))), open_paren: Paren(spelling: "("))))
+
+x̂
+  Expression(accents: Accents(empty: "", first_value: Expression(atom: Atom(alphanumeric: MathSymbol("x"))),
+    list: [ListItem(accent_symbols: MathSymbol("&#x302;"))]))
+
+□a
+  Expression(factor: Expression(ordinary_symbols: MathSymbol("&#x25a1;")),
+    operand: Operand(factor: Expression(atom: Atom(alphanumeric: MathSymbol("a")))))
+
+α
+  Expression(factor: Expression(ordinary_symbols: MathSymbol("&#x3b1;")))
+
+\alpha
+  Expression(factor: Expression(ordinary_symbols: MathSymbol("alpha")))
+
+𝐱
+  Expression(factor: Expression(atom: Atom(char: Char(unicode_symbols: MathSymbol("&#x1d431;")))))
+
+1.5
+  Expression(factor: Expression(decimal_number: DecimalNumber(decimal: ".",
+    fractional: Fractional(number: "5"), whole: Whole(number: "1"))))
+
+a#(1)
+  Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("a")))), label "(1)"
+
+⫷c⫸x
+  Expression(factor: Expression(atom: Atom(alphanumeric: MathSymbol("x"))))
+----
+
+Fields inside each class are printed in the order the class declares them,
+not in input order.
+
+== Errors
+
+Input the grammar does not match raises `Umath::ParseError`, with
+`char_offset` and `byte_offset` in the caller's text. The wording of the
+message is not part of the contract. Input nested too deeply for the engine
+raises `Umath::NestingTooDeep`.
+
+== Conformance
+
+* `spec/model/` checks construction of the model and its shape.
+* `spec/corpus/replay_corpus_spec.rb` and `spec/stage_cases/` replay the
+  stage corpus generation pinned in `spec/fixtures/testsuite-pin.yml`
+  (plurimath-testsuite `stages/unicode/`, generation 5: the 72 legacy
+  cases and the 675 external inputs, each as a raw-tree and a typed-model
+  row).
+* The oracle specs compare the raw tree with captures of the Plurimath
+  parser.
+
+[[utn28-coverage]]
+== Coverage of UTN 28
+
+The constructs are taken from
+https://www.unicode.org/notes/tn28/tn28-6.html[UTN 28 version 3.2]
+(April 13, 2023). The mapping from construct to rows is
+`docs/utn28-coverage.yml`. `scripts/utn28_coverage.rb` parses every mapped
+row, checks that its outcome is the one the row expects, and writes the
+summary and the table below; `--check` fails when they are out of date. A
+construct marked untested may still be read by the grammar: the table only
+says what the corpus shows.
+
+// BEGIN GENERATED utn28-summary
+The table lists 82 constructs of UTN 28 version 3.2 with the rows that
+exercise them, out of the 32 rows of `corpora/model/representative.yml` and
+the 747 typed-model rows of plurimath-testsuite generation 5. Of the 82
+constructs, 25 are covered, 1 is refused and 56 are untested.
+
+Covered means that every row listed for the construct parses to the model
+the row expects. Refused means that the rows give input UTN 28 defines and
+that umath refuses it on purpose; this is the case for the alignment mark
+`&` outside a matrix, `a&=b` (3.23). Untested means that no row exercises
+the construct, so the corpus does not show whether umath reads it.
+
+Of the rows, 51 give incomplete input, such as a trailing `/` or an unclosed
+bracket, and umath refuses them. They are listed with their construct and do
+not change its status. The rows `model-decimal-arabic`, `model-comment`,
+`model-u-escape`, `empty-input`, `empty-label-only` and
+`unicode-whitespace-only.model` belong to no UTN 28 construct. The 675 rows
+of the testsuite payloads `model-external-*` are not mapped to constructs:
+they are the typed models of the 675 external UnicodeMath inputs of
+plurimath-testsuite `fixtures/unicode-expectations.yaml`, which the `corpus`
+workflow replays on both engines; which UTN 28 constructs each one exercises
+is not recorded yet, so they decide no status here. Sections 1, 4.2-4.4,
+4.7-4.9, 5, 6 and 7 define no notation and are left out.
+// END GENERATED utn28-summary
+
+// BEGIN GENERATED utn28-coverage
+[cols="2,7,2,9",options="header"]
+|===
+|Section |Construct |Status |Rows
+
+|2.1
+|Fraction `a/b`
+|covered
+|`model-fraction` +
+incomplete input refused: `unicode-lone-slash.model`, `unicode-trailing-slash.model`, `unicode-number-trailing-slash.model`, `unicode-leading-slash.model`, `unicode-greek-trailing-slash.model`, `unicode-double-trailing-slash.model`
+
+|2.1
+|Outer parentheses of a numerator or denominator removed, `(a+c)/d`
+|untested
+|
+
+|2.1
+|Left-to-right association of `/`, `1+a/b/c/d`
+|untested
+|
+
+|2.1
+|Decimal point in a denominator, `1/3.1416`
+|untested
+|
+
+|2.1
+|Skewed fraction `⁄` (`\sdiv`)
+|untested
+|
+
+|2.1
+|Linear fraction `∕` (`\ldiv`)
+|untested
+|
+
+|2.1
+|Normal-size linear fraction `\/`
+|untested
+|
+
+|2.1
+|Stack `¦` (`\atop`)
+|covered
+|`model-binomial` +
+incomplete input refused: `unicode-lone-broken-bar.model`, `unicode-trailing-broken-bar.model`, `unicode-greek-broken-bar.model`
+
+|2.1
+|Binomial `⒞` (`\choose`)
+|untested
+|
+
+|2.2
+|Subscript `_` and superscript `^`
+|covered
+|`model-sup`, `model-subsup`, `unicode-number-exponent.model` +
+incomplete input refused: `unicode-lone-sup.model`, `unicode-trailing-sup.model`, `unicode-greek-trailing-sup.model`, `unicode-lone-sub.model`, `unicode-trailing-sub.model`, `unicode-infinity-trailing-sub.model`, `unicode-doubled-sup.model`, `unicode-doubled-sub.model`, `unicode-sub-then-sup.model`
+
+|2.2
+|Nested scripts, associating right to left, `a_b_c`
+|untested
+|
+
+|2.2
+|Comma or period followed by a letter inside a subscript
+|untested
+|
+
+|2.3
+|Space ending an operand
+|covered
+|`model-nary`, `model-integral`
+
+|2.3
+|Space after `+` or `-` making it binary
+|untested
+|
+
+|3.1
+|Brackets `( )`, `[ ]`, `{ }`
+|covered
+|`unicode-fence-round.model`, `unicode-fence-square.model`, `unicode-fence-curly.model` +
+incomplete input refused: `unicode-unclosed-paren.model`, `unicode-stray-close-paren.model`, `unicode-lone-close-paren.model`, `unicode-close-paren-mid.model`, `unicode-unclosed-paren-after-operator.model`, `unicode-close-paren-after-operator.model`, `unicode-unclosed-square.model`, `unicode-stray-close-square.model`, `unicode-unclosed-curly.model`, `unicode-stray-close-curly.model`, `unicode-greek-stray-close-paren.model`, `unicode-greek-unclosed-paren.model`, `refusal-close-paren`, `refusal-multibyte`
+
+|3.1
+|Other bracket characters, such as `⟨ ⟩` and `⌈ ⌉`
+|covered
+|`unicode-fence-angle.model`, `unicode-fence-ceiling.model` +
+incomplete input refused: `unicode-unclosed-angle.model`, `unicode-stray-close-angle.model`, `unicode-unclosed-ceiling.model`, `unicode-stray-close-ceiling.model`
+
+|3.1
+|Brackets of different kinds paired, `[a,b)`
+|covered
+|`model-parens`
+
+|3.1
+|`\open` `├` and `\close` `┤`
+|untested
+|incomplete input refused: `unicode-lone-right-tack.model`
+
+|3.1
+|Size digit after `├` or `┤`
+|untested
+|
+
+|3.1
+|Absolute value `\|x\|`
+|untested
+|incomplete input refused: `unicode-unclosed-vert.model`
+
+|3.1
+|`\abs` `⒜`
+|untested
+|incomplete input refused: `unicode-lone-parenthesized-letter.model`
+
+|3.1
+|Norm `‖x‖`
+|untested
+|
+
+|3.1
+|Separators `│` (`\vbar`), `∣` (`\mid`) and `\middle`
+|untested
+|
+
+|3.1
+|Cases `Ⓒ` (`\cases`)
+|untested
+|
+
+|3.2
+|Literal operator `\`, such as `\[`
+|untested
+|
+
+|3.3
+|Prescripts `(_c^b)a`
+|untested
+|
+
+|3.3
+|Prescripts written before the base, `_c^b a`
+|untested
+|
+
+|3.3
+|Below script `┬` and above script `┴`
+|untested
+|incomplete input refused: `unicode-trailing-down-tack.model`
+
+|3.3
+|Below limit with `_` after `lim`, `max` and similar
+|untested
+|
+
+|3.4
+|n-ary operators with limits, `∑_(i=1)^n i`
+|covered
+|`model-nary`, `model-integral`
+
+|3.4
+|n-aryand operator `▒` (`\naryand`, `\of`)
+|untested
+|incomplete input refused: `unicode-lone-naryand.model`
+
+|3.4
+|Limit placement digit after an n-ary operator
+|untested
+|
+
+|3.5
+|Function names, `sin x`
+|covered
+|`model-function`
+
+|3.5
+|Function apply `⁡` (U+2061, `\funcapply`)
+|untested
+|incomplete input refused: `unicode-lone-function-apply.model`, `unicode-trailing-function-apply.model`, `unicode-greek-function-apply.model`
+
+|3.5
+|Scripted function name, `sin^2 x`
+|untested
+|
+
+|3.5
+|Function name with a no-break space, `lim sup`
+|untested
+|
+
+|3.6
+|Square root `√`
+|covered
+|`model-sqrt`
+
+|3.6
+|Cube root `∛` and fourth root `∜`
+|untested
+|
+
+|3.6
+|n-th root `√(n&a)`
+|covered
+|`model-nthroot`
+
+|3.6
+|`\root n\of(a)`
+|untested
+|
+
+|3.7
+|Rectangle `▭` (`\rect`)
+|untested
+|
+
+|3.7
+|Enclosure with a border mask, `▭(n&x)`
+|untested
+|
+
+|3.7
+|Overbar `¯` and underbar `▁`
+|untested
+|
+
+|3.7
+|Other enclosure characters, such as `▢` and `⬭`
+|untested
+|
+
+|3.7
+|Abstract box `□`, `□(n&x)`
+|untested
+|
+
+|3.8
+|Horizontal brackets `⏜ ⏝ ⏞ ⏟ ⏠ ⏡ ⎴ ⎵`
+|covered
+|`model-overbrace`
+
+|3.8
+|Stretchy character over or under text, `(a+b)┴→`
+|untested
+|
+
+|3.9
+|Matrix `■(a&b@c&d)`
+|covered
+|`model-matrix` +
+incomplete input refused: `unicode-matrix-unclosed.model`, `unicode-lone-at.model`, `unicode-at-operator.model`, `unicode-greek-at-operator.model`
+
+|3.9
+|Bracketed matrices `ⓢ ⒨ ⒱ Ⓢ ⒩`
+|untested
+|
+
+|3.9
+|Identity matrix, a matrix character and a digit
+|untested
+|
+
+|3.9
+|Empty matrix, `2×3⒨`
+|untested
+|
+
+|3.10
+|Primes `′`
+|covered
+|`model-primes`
+
+|3.10
+|Combining accent after an operand, such as `x̂`
+|untested
+|
+
+|3.10
+|Combining accent after a parenthesized expression, `(a+b)̂`
+|untested
+|
+
+|3.10
+|Asterisk in a script, `a^*2`
+|untested
+|
+
+|3.11
+|Double-struck `ⅅ ⅆ ⅇ ⅈ ⅉ`
+|untested
+|
+
+|3.12
+|Subscript and superscript characters, `x²`, `y₁`
+|covered
+|`model-mini-scripts`
+
+|3.13
+|Binary and relational operators
+|covered
+|`model-operators`, `unicode-operator-plus.model`, `unicode-operator-times.model`, `unicode-operator-leq.model`, `unicode-operator-equiv.model`, `unicode-operator-plus-minus.model`, `unicode-operator-minus-plus.model`, `unicode-number-negative.model`
+
+|3.14
+|Numbers, with `.` or `,` between digits
+|covered
+|`unicode-number-integer.model`, `unicode-number-decimal.model`, `unicode-number-decimal-comma.model`, `model-decimal-dot`, `model-decimal-comma`
+
+|3.14
+|Comma as punctuation, `a,b`
+|covered
+|`model-parens`
+
+|3.14
+|Leading decimal point, `.5`
+|untested
+|
+
+|3.14
+|Colon after a space, read as ratio
+|untested
+|
+
+|3.15
+|Ordinary text in double quotes
+|covered
+|`model-text` +
+incomplete input refused: `unicode-unclosed-quote.model`, `unicode-greek-unclosed-quote.model`
+
+|3.15
+|Escaped quote `\"` inside text
+|untested
+|
+
+|3.16
+|Space characters U+00A0, U+2000 to U+200B, U+202F, U+205F
+|untested
+|
+
+|3.17
+|Phantoms and smashes `⟡ ⬄ ⇳ ⬍ ⬆ ⬇ ⬌`, `\phantom(n&x)`
+|untested
+|
+
+|3.18
+|Invisible grouping `〖 〗` (`\begin`, `\end`)
+|untested
+|
+
+|3.19
+|Equation array `█` (`\eqarray`)
+|untested
+|
+
+|3.20
+|Math zone delimiters `⁅ ⁆`
+|untested
+|
+
+|3.21
+|Equation number `#`
+|covered
+|`model-label`
+
+|3.22
+|Letters, digits and operand symbols such as `∞` and `∅`
+|covered
+|`unicode-symbol-greek-alpha.model`, `unicode-symbol-greek-pi.model`, `unicode-symbol-infinity.model`, `unicode-symbol-empty-set.model`, `model-greek-unicode`, `model-accent`
+
+|3.22
+|Mathematical alphanumeric and letterlike characters, `𝐀`, `ℂ`
+|covered
+|`model-font`
+
+|3.22
+|Factorial `!`
+|untested
+|
+
+|3.23
+|Soft break `⁢` (U+2062, `\itimes`)
+|untested
+|
+
+|3.23
+|Alignment mark `&` outside a matrix, `a&=b`
+|refused
+|`unicode-ampersand-operator.model`, `unicode-greek-ampersand.model` +
+incomplete input refused: `unicode-lone-ampersand.model`
+
+|3.24
+|Size override `Ⅎ`
+|untested
+|
+
+|3.25
+|Text colour `✎(red&x)`
+|covered
+|`model-color`
+
+|3.25
+|Background colour `☁(lime&x)`
+|untested
+|
+
+|4.1
+|Negated operators with `/`, such as `/=`
+|covered
+|`model-negated`
+
+|4.1
+|ASCII pairs such as `+-`, `<=`, `->`
+|untested
+|
+
+|4.5, 4.6, App. B
+|Symbol control words, such as `\alpha`
+|covered
+|`model-greek-control-word`
+
+|4.6, App. B
+|Structure control words, such as `\sqrt`, `\rect`, `\matrix`
+|untested
+|
+|===
+// END GENERATED utn28-coverage
+
+== Open questions
+
+* The grammar spells `\cbrt` for both the cube root and the fourth root
+  (rules `cbrt_symbols` and `qdrt_symbols`), so the fourth root has no
+  command name of its own. Whether that is intended: not specified.
+* When these examples were generated, parsing `(`, `a/` and `\cbrt x` did
+  not finish within several minutes, so this page shows no refusal example
+  and no result for `\cbrt`. Whether these inputs are expected to be slow:
+  not specified.
+* Labels: parts between the first and the last `#` are dropped. Whether that
+  is intended: not specified.
